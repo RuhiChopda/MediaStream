@@ -63,21 +63,22 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-bold text-slate-900">MediaStream Admin</CardTitle>
-          <CardDescription>
-            {isLogin ? 'Sign in to your admin account' : 'Create your admin account'}
+    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-emerald-500/5"></div>
+      <Card className="w-full max-w-md shadow-float hover-lift relative z-10 backdrop-blur-sm bg-white/90 border-slate-200/60">
+        <CardHeader className="text-center pb-6">
+          <div className="mx-auto mb-4 w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center shadow-card">
+            <span className="text-white font-bold text-xl">MS</span>
+          </div>
+          <CardTitle className="text-3xl font-bold text-slate-900 tracking-tight">MediaStream Admin</CardTitle>
+          <CardDescription className="text-slate-600 mt-2">
+            {isLogin ? 'Welcome back! Sign in to your admin account' : 'Create your administrator account'}
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-2">
           <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-4">
-              <div>
-                <Label htmlFor="email" className="block text-sm font-medium text-slate-700">
-                  Email address
-                </Label>
+            <div className="space-y-5">
+              <div className="form-floating-label">
                 <Input
                   id="email"
                   name="email"
@@ -86,14 +87,14 @@ export default function Login() {
                   value={formData.email}
                   onChange={handleInputChange}
                   placeholder="admin@mediastream.com"
-                  className="mt-1"
+                  className="h-12 px-4 border-slate-200/60 focus:border-primary/50 focus:ring-primary/20 transition-all duration-300"
                   data-testid="input-email"
                 />
-              </div>
-              <div>
-                <Label htmlFor="password" className="block text-sm font-medium text-slate-700">
-                  Password
+                <Label htmlFor="email" className="text-sm font-medium text-slate-600">
+                  Email address
                 </Label>
+              </div>
+              <div className="form-floating-label">
                 <Input
                   id="password"
                   name="password"
@@ -102,15 +103,15 @@ export default function Login() {
                   value={formData.password}
                   onChange={handleInputChange}
                   placeholder="••••••••"
-                  className="mt-1"
+                  className="h-12 px-4 border-slate-200/60 focus:border-primary/50 focus:ring-primary/20 transition-all duration-300"
                   data-testid="input-password"
                 />
+                <Label htmlFor="password" className="text-sm font-medium text-slate-600">
+                  Password
+                </Label>
               </div>
               {!isLogin && (
-                <div>
-                  <Label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-700">
-                    Confirm Password
-                  </Label>
+                <div className="form-floating-label">
                   <Input
                     id="confirmPassword"
                     name="confirmPassword"
@@ -119,27 +120,37 @@ export default function Login() {
                     value={formData.confirmPassword}
                     onChange={handleInputChange}
                     placeholder="••••••••"
-                    className="mt-1"
+                    className="h-12 px-4 border-slate-200/60 focus:border-primary/50 focus:ring-primary/20 transition-all duration-300"
                     data-testid="input-confirm-password"
                   />
+                  <Label htmlFor="confirmPassword" className="text-sm font-medium text-slate-600">
+                    Confirm Password
+                  </Label>
                 </div>
               )}
             </div>
 
             <Button
               type="submit"
-              className="w-full"
+              className="w-full h-12 gradient-bg shadow-card hover:shadow-float text-white font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5"
               disabled={isLoading}
               data-testid="button-submit"
             >
-              {isLoading ? 'Please wait...' : (isLogin ? 'Sign in' : 'Create Account')}
+              {isLoading ? (
+                <div className="flex items-center space-x-2">
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                  <span>Please wait...</span>
+                </div>
+              ) : (
+                isLogin ? 'Sign in to Dashboard' : 'Create Admin Account'
+              )}
             </Button>
 
-            <div className="text-center">
+            <div className="text-center pt-4">
               <button
                 type="button"
                 onClick={() => setIsLogin(!isLogin)}
-                className="text-sm text-primary hover:text-blue-700"
+                className="text-sm text-primary hover:text-primary/80 font-medium transition-colors duration-300"
                 data-testid="link-toggle-mode"
               >
                 {isLogin ? "Don't have an account? Sign up" : "Already have an account? Sign in"}

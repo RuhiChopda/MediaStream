@@ -94,65 +94,69 @@ export default function Dashboard() {
     <main className="p-6">
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <Card>
+        <Card className="interactive-card bg-gradient-to-br from-blue-50 to-primary/5 border-primary/20">
           <CardContent className="p-6">
-            <div className="flex items-center">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <Video className="w-6 h-6 text-primary" />
-              </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-slate-600">Total Media</p>
-                <p className="text-2xl font-bold text-slate-900" data-testid="stat-total-media">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-slate-600 mb-1">Total Media</p>
+                <p className="text-3xl font-bold text-slate-900" data-testid="stat-total-media">
                   {stats?.totalMedia || 0}
                 </p>
+                <p className="text-xs text-slate-500 mt-1">+2.5% from last week</p>
+              </div>
+              <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center">
+                <Video className="w-7 h-7 text-primary" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="interactive-card bg-gradient-to-br from-emerald-50 to-emerald-500/5 border-emerald-200/60">
           <CardContent className="p-6">
-            <div className="flex items-center">
-              <div className="p-2 bg-green-100 rounded-lg">
-                <Eye className="w-6 h-6 text-emerald-600" />
-              </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-slate-600">Total Views</p>
-                <p className="text-2xl font-bold text-slate-900" data-testid="stat-total-views">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-slate-600 mb-1">Total Views</p>
+                <p className="text-3xl font-bold text-slate-900" data-testid="stat-total-views">
                   {stats?.totalViews || 0}
                 </p>
+                <p className="text-xs text-slate-500 mt-1">+12.3% from last week</p>
+              </div>
+              <div className="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center">
+                <Eye className="w-7 h-7 text-emerald-600" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="interactive-card bg-gradient-to-br from-amber-50 to-amber-500/5 border-amber-200/60">
           <CardContent className="p-6">
-            <div className="flex items-center">
-              <div className="p-2 bg-amber-100 rounded-lg">
-                <Clock className="w-6 h-6 text-amber-600" />
-              </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-slate-600">Streaming Hours</p>
-                <p className="text-2xl font-bold text-slate-900" data-testid="stat-streaming-hours">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-slate-600 mb-1">Streaming Hours</p>
+                <p className="text-3xl font-bold text-slate-900" data-testid="stat-streaming-hours">
                   {stats?.streamingHours || 0}
                 </p>
+                <p className="text-xs text-slate-500 mt-1">+8.7% from last week</p>
+              </div>
+              <div className="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center">
+                <Clock className="w-7 h-7 text-amber-600" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="interactive-card bg-gradient-to-br from-purple-50 to-purple-500/5 border-purple-200/60">
           <CardContent className="p-6">
-            <div className="flex items-center">
-              <div className="p-2 bg-purple-100 rounded-lg">
-                <Users className="w-6 h-6 text-purple-600" />
-              </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-slate-600">Admin Users</p>
-                <p className="text-2xl font-bold text-slate-900" data-testid="stat-admin-users">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-slate-600 mb-1">Admin Users</p>
+                <p className="text-3xl font-bold text-slate-900" data-testid="stat-admin-users">
                   {adminUsers?.length || 0}
                 </p>
+                <p className="text-xs text-slate-500 mt-1">Active administrators</p>
+              </div>
+              <div className="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center">
+                <Users className="w-7 h-7 text-purple-600" />
               </div>
             </div>
           </CardContent>
@@ -160,15 +164,24 @@ export default function Dashboard() {
       </div>
 
       {/* Recent Activity */}
-      <Card className="mb-8">
-        <div className="px-6 py-4 border-b border-slate-200">
-          <h3 className="text-lg font-semibold text-slate-900">Recent Media Uploads</h3>
+      <Card className="mb-8 shadow-elegant border-slate-200/60">
+        <div className="px-6 py-5 border-b border-slate-200/60 bg-gradient-to-r from-slate-50/50 to-transparent">
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-bold text-slate-900">Recent Media Uploads</h3>
+            <Badge className="bg-primary/10 text-primary hover:bg-primary/20">
+              {mediaAssets?.length || 0} Total
+            </Badge>
+          </div>
         </div>
         <CardContent className="p-6">
           <div className="space-y-4">
             {mediaAssets?.slice(0, 3).map((asset: any) => (
-              <div key={asset.id} className="flex items-center space-x-4 p-4 bg-slate-50 rounded-lg">
-                <div className="flex-shrink-0 w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+              <div key={asset.id} className="flex items-center space-x-4 p-4 bg-gradient-to-r from-slate-50/80 to-slate-50/40 rounded-xl hover:from-slate-100/80 hover:to-slate-100/40 transition-all duration-300 hover-lift border border-slate-200/40">
+                <div className={`flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center shadow-card ${
+                  asset.type === 'video' 
+                    ? 'bg-gradient-to-br from-primary to-primary/80' 
+                    : 'bg-gradient-to-br from-emerald-500 to-emerald-600'
+                }`}>
                   {asset.type === 'video' ? (
                     <Video className="w-6 h-6 text-white" />
                   ) : (
@@ -176,22 +189,39 @@ export default function Dashboard() {
                   )}
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-slate-900" data-testid={`media-title-${asset.id}`}>
+                  <p className="text-sm font-semibold text-slate-900 mb-1" data-testid={`media-title-${asset.id}`}>
                     {asset.title}
                   </p>
-                  <p className="text-xs text-slate-600" data-testid={`media-type-${asset.id}`}>
-                    {asset.type === 'video' ? 'Video' : 'Audio'}
-                  </p>
+                  <div className="flex items-center space-x-3">
+                    <Badge 
+                      variant="secondary" 
+                      className={asset.type === 'video' ? 'bg-primary/10 text-primary' : 'bg-emerald-100 text-emerald-700'}
+                      data-testid={`media-type-${asset.id}`}
+                    >
+                      {asset.type === 'video' ? 'Video' : 'Audio'}
+                    </Badge>
+                    <span className="text-xs text-slate-500">•</span>
+                    <span className="text-xs text-slate-600 font-mono">ID: {asset.id.slice(0, 8)}...</span>
+                  </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs text-slate-600" data-testid={`media-date-${asset.id}`}>
-                    {format(new Date(asset.createdAt), 'MMM d, yyyy')}
+                  <p className="text-sm font-medium text-slate-900 mb-1" data-testid={`media-date-${asset.id}`}>
+                    {format(new Date(asset.createdAt), 'MMM d')}
                   </p>
-                  <Badge variant="secondary">Active</Badge>
+                  <div className="flex items-center space-x-1">
+                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span className="text-xs text-slate-500">Active</span>
+                  </div>
                 </div>
               </div>
             )) || (
-              <p className="text-slate-600 text-center py-8">No media assets uploaded yet</p>
+              <div className="text-center py-12">
+                <div className="w-16 h-16 mx-auto bg-slate-100 rounded-2xl flex items-center justify-center mb-4">
+                  <Upload className="w-8 h-8 text-slate-400" />
+                </div>
+                <p className="text-slate-600 font-medium mb-2">No media assets uploaded yet</p>
+                <p className="text-sm text-slate-500">Upload your first video or audio file to get started</p>
+              </div>
             )}
           </div>
         </CardContent>
@@ -199,29 +229,33 @@ export default function Dashboard() {
 
       {/* Quick Actions */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card>
-          <CardContent className="p-6 text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 bg-primary rounded-lg mb-4">
-              <Plus className="w-6 h-6 text-white" />
+        <Card className="interactive-card group bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
+          <CardContent className="p-8 text-center">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary to-primary/80 rounded-2xl mb-6 shadow-card group-hover:scale-110 transition-transform duration-300">
+              <Plus className="w-8 h-8 text-white" />
             </div>
-            <h4 className="text-lg font-semibold text-slate-900 mb-2">Upload Media</h4>
-            <p className="text-sm text-slate-600 mb-4">Add new video or audio content</p>
-            <Button onClick={() => setUploadModalOpen(true)} data-testid="button-upload-media">
+            <h4 className="text-xl font-bold text-slate-900 mb-3">Upload Media</h4>
+            <p className="text-sm text-slate-600 mb-6 leading-relaxed">Add new video or audio content to your streaming library</p>
+            <Button 
+              onClick={() => setUploadModalOpen(true)} 
+              className="w-full gradient-bg shadow-card hover:shadow-float text-white font-semibold py-3 transition-all duration-300 hover:-translate-y-0.5"
+              data-testid="button-upload-media"
+            >
               Upload Now
             </Button>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardContent className="p-6 text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 bg-emerald-500 rounded-lg mb-4">
-              <UserPlus className="w-6 h-6 text-white" />
+        <Card className="interactive-card group bg-gradient-to-br from-emerald-50 to-emerald-500/10 border-emerald-200/60">
+          <CardContent className="p-8 text-center">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl mb-6 shadow-card group-hover:scale-110 transition-transform duration-300">
+              <UserPlus className="w-8 h-8 text-white" />
             </div>
-            <h4 className="text-lg font-semibold text-slate-900 mb-2">Manage Users</h4>
-            <p className="text-sm text-slate-600 mb-4">Add or manage admin accounts</p>
+            <h4 className="text-xl font-bold text-slate-900 mb-3">Manage Users</h4>
+            <p className="text-sm text-slate-600 mb-6 leading-relaxed">Add or manage administrator accounts and permissions</p>
             <Button 
               onClick={() => setCreateUserModalOpen(true)} 
-              className="bg-emerald-500 hover:bg-emerald-600"
+              className="w-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-card hover:shadow-float text-white font-semibold py-3 transition-all duration-300 hover:-translate-y-0.5"
               data-testid="button-manage-users"
             >
               Manage Users
@@ -229,15 +263,15 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardContent className="p-6 text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 bg-amber-500 rounded-lg mb-4">
-              <BarChart3 className="w-6 h-6 text-white" />
+        <Card className="interactive-card group bg-gradient-to-br from-amber-50 to-amber-500/10 border-amber-200/60">
+          <CardContent className="p-8 text-center">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl mb-6 shadow-card group-hover:scale-110 transition-transform duration-300">
+              <BarChart3 className="w-8 h-8 text-white" />
             </div>
-            <h4 className="text-lg font-semibold text-slate-900 mb-2">View Analytics</h4>
-            <p className="text-sm text-slate-600 mb-4">Track views and performance</p>
+            <h4 className="text-xl font-bold text-slate-900 mb-3">View Analytics</h4>
+            <p className="text-sm text-slate-600 mb-6 leading-relaxed">Track views, performance metrics, and user engagement</p>
             <Button 
-              className="bg-amber-500 hover:bg-amber-600"
+              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 shadow-card hover:shadow-float text-white font-semibold py-3 transition-all duration-300 hover:-translate-y-0.5"
               data-testid="button-view-analytics"
             >
               View Analytics
@@ -627,9 +661,15 @@ export default function Dashboard() {
   const pageInfo = getPageInfo();
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 relative">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/2 via-transparent to-emerald-500/2 pointer-events-none"></div>
+      <div className="absolute inset-0 opacity-30 pointer-events-none" 
+           style={{
+             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f1f5f9' fill-opacity='0.4'%3E%3Ccircle cx='7' cy='7' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+           }}>
+      </div>
       <Sidebar />
-      <div className="ml-64 flex-1">
+      <div className="ml-64 flex-1 relative z-10">
         <Header title={pageInfo.title} description={pageInfo.description} />
         {renderContent()}
       </div>

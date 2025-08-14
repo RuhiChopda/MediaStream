@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -39,7 +40,7 @@
   --sidebar-ring: hsl(217 75% 57%);
   --font-sans: 'Inter', sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: 'Fira Code', monospace;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --radius: 0.75rem;
 }
 
@@ -86,5 +87,174 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
     font-family: var(--font-sans);
+  }
+
+  /* Smooth transitions for interactive elements */
+  button, input, select, textarea {
+    @apply transition-all duration-200 ease-in-out;
+  }
+}
+
+@layer components {
+  /* Custom gradient backgrounds */
+  .gradient-bg {
+    background: linear-gradient(135deg, hsl(217 75% 57%) 0%, hsl(217 75% 47%) 100%);
+  }
+  
+  .gradient-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* Enhanced shadows */
+  .shadow-elegant {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .shadow-card {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .shadow-float {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Hover animations */
+  .hover-lift {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  .hover-lift:hover {
+    @apply -translate-y-1 shadow-float;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  /* Animated gradients */
+  .animated-gradient {
+    background: linear-gradient(-45deg, 
+      hsl(217 75% 57%), 
+      hsl(142 80% 36%), 
+      hsl(45 93% 56%), 
+      hsl(341 75% 51%)
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Custom scrollbars */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.8);
+  }
+
+  /* Status indicators */
+  .status-online {
+    @apply relative;
+  }
+  
+  .status-online::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    background: hsl(var(--chart-2));
+    border-radius: 50%;
+    border: 2px solid hsl(var(--background));
+    animation: pulse-green 2s infinite;
+  }
+
+  @keyframes pulse-green {
+    0% {
+      box-shadow: 0 0 0 0 hsla(var(--chart-2), 0.7);
+    }
+    70% {
+      box-shadow: 0 0 0 10px hsla(var(--chart-2), 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 hsla(var(--chart-2), 0);
+    }
+  }
+
+  /* Loading shimmer effect */
+  .shimmer {
+    background: linear-gradient(90deg, 
+      hsl(var(--muted)) 0%, 
+      hsl(var(--muted) / 0.5) 50%, 
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Badge styles */
+  .badge-glow {
+    box-shadow: 0 0 10px hsla(var(--primary), 0.5);
+  }
+
+  /* Interactive card styles */
+  .interactive-card {
+    @apply transition-all duration-300 ease-in-out cursor-pointer;
+    @apply hover:shadow-card hover:-translate-y-1;
+    @apply border border-slate-200/50;
+  }
+  
+  .interactive-card:hover {
+    border-color: hsl(var(--primary) / 0.3);
+  }
+
+  /* Form enhancements */
+  .form-floating-label {
+    @apply relative;
+  }
+
+  .form-floating-label input:focus + label,
+  .form-floating-label input:not(:placeholder-shown) + label {
+    @apply -translate-y-2 scale-75 text-primary;
+  }
+
+  .form-floating-label label {
+    @apply absolute left-3 top-2.5 text-muted-foreground transition-all duration-200 ease-in-out pointer-events-none;
   }
 }
